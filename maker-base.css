@@ -1,0 +1,17 @@
+:root{--bg:#eef1ec;--panel:#fff;--ink:#1f2a24;--mut:#6b6257;--line:#d9d3c4;--navy:#1b3a4b;--gold:#a9772f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#121a1e;--panel:#1c262c;--ink:#e8e4da;--mut:#a39b8e;--line:#34424a;--navy:#8fb7cc;--gold:#d6a45a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',sans-serif}
+h1,h2{font-family:'Noto Serif Bengali',serif;color:var(--navy);margin:0 0 8px}
+.wrap{max-width:1250px;margin:auto;padding:16px 16px 80px;display:grid;gap:16px;grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}.box h2{font-size:1.05rem}
+label{display:block;font-size:.9rem;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+.row{display:flex;gap:6px;align-items:center;margin:5px 0}.row>*{min-width:0}.row input[type=checkbox]{width:auto}
+button{font:inherit;border:0;border-radius:6px;padding:8px 12px;background:var(--navy);color:var(--panel);cursor:pointer}button.lt{background:transparent;color:var(--navy);border:1px solid var(--line)}
+.pv{overflow-x:auto}.sheet{background:#fff;color:#1f2a24;margin:auto}
+.hd{text-align:center;border-bottom:3px double #1b3a4b;padding-bottom:10px;position:relative;min-height:70px}.hd img{position:absolute;left:0;top:0;width:70px;height:70px;object-fit:contain}
+.hd b{font:700 1.6rem var(--sf,'Noto Serif Bengali'),serif;color:#1b3a4b;display:block}
+.tag{display:inline-block;margin-top:8px;padding:3px 16px;border:1.5px solid #a9772f;border-radius:20px;font-weight:600;color:#a9772f}
+.sg{display:flex;flex-direction:column;align-items:center;min-width:170px}.sg img{height:45px;max-width:170px;object-fit:contain}.sg i{font-style:normal;border-top:1px solid #333;padding-top:4px;width:100%;text-align:center}
+@media print{body{background:#fff}.ed,.hm-btn{display:none!important}.wrap{display:block;padding:0}.sheet{width:auto!important;min-height:0!important;padding:0!important}}
