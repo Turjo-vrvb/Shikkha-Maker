@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ক্লাস রুটিন মেকার</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../maker-base.css">
+<style>.sheet{width:297mm;min-height:210mm;padding:12mm}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.88rem}th,td{border:1px solid #9a927f;padding:6px 4px;text-align:center;vertical-align:middle}th{background:#1b3a4b;color:#fff}th small{display:block;font-weight:400;opacity:.85}td.d{font-weight:600;background:#f4efe3}td.br{background:#f5e4e0;color:#8b3a3a;font-weight:600;writing-mode:vertical-rl;letter-spacing:2px}td small{display:block;color:#6b6257}
+.ft{display:flex;justify-content:flex-end;margin-top:40px}.pg{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center}.pg b{color:var(--navy)}
+@page{size:A4 landscape;margin:8mm}</style></head><body>
+<a href="../index.html" class="hm-btn" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;background:#1b3a4b;color:#fff;padding:9px 14px;border-radius:24px;font:600 15px 'Hind Siliguri',sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)">🏠 হোম</a>
+<div class="wrap"><div class="ed">
+<h1>ক্লাস রুটিন মেকার</h1>
+<div class="box"><h2>১. প্রতিষ্ঠান ও শ্রেণি</h2>
+<label>প্রতিষ্ঠানের নাম</label><input id="sn" data-f="sn"><label>ঠিকানা</label><input data-f="sa">
+<div class="row"><div><label>শ্রেণি</label><input data-f="cls"></div><div><label>শাখা</label><input data-f="sec"></div></div>
+<div class="row"><div><label>শিক্ষাবর্ষ</label><input data-f="yr"></div><div><label>শ্রেণি শিক্ষক</label><input data-f="ct"></div></div>
+<label>লোগো</label><input type="file" id="lg" accept="image/*"></div>
+<div class="box"><h2>২. দিন ও পিরিয়ড</h2><div id="days"></div>
+<div class="row"><span style="flex:1">পিরিয়ড সংখ্যা</span><button class="lt" id="pm">−</button><b id="pc"></b><button class="lt" id="pp">+</button></div>
+<div id="pts"></div>
+<div class="row"><div><label>বিরতি কোন পিরিয়ডের পর</label><select id="brk"></select></div><div><label>বিরতির নাম</label><input data-f="bn"></div></div></div>
+<div class="box"><h2>৩. বিষয় ও শিক্ষক</h2><label>দিন বাছাই করুন</label><select id="dsel"></select>
+<div class="pg" id="cells" style="margin-top:8px"></div>
+<div class="row" style="margin-top:8px"><button class="lt" id="cp">এই দিনের রুটিন সব দিনে কপি করুন</button></div></div>
+</div><div class="pv"><div class="sheet" id="sheet"></div></div></div>
+<script>
+const $=id=>document.getElementById(id),bn=n=>String(n).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DAYS=['শনিবার','রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার'];
+const def=()=>({sn:'',sa:'',cls:'৬ষ্ঠ শ্রেণি',sec:'',yr:'২০২৭',ct:'',logo:'',bn:'টিফিন',brk:3,on:[1,1,1,1,1,1,0],pt:['১০:০০–১০:৪০','১০:৪০–১১:২০','১১:২০–১২:০০','১২:৩০–১:১০','১:১০–১:৫০','১:৫০–২:৩০'],c:{},day:0});
+let S=def();try{Object.assign(S,JSON.parse(localStorage.getItem('crm')||'{}'))}catch(e){}
+const store=()=>{try{localStorage.setItem('crm',JSON.stringify(S))}catch(e){}},cell=(d,p)=>S.c[d+'-'+p]||(S.c[d+'-'+p]={s:'',t:''});
+function ed(){document.querySelectorAll('[data-f]').forEach(i=>i.value=S[i.dataset.f]);
+ $('days').innerHTML=DAYS.map((d,i)=>`<label style="display:inline-flex;gap:4px;margin:3px 10px 3px 0;color:var(--ink)"><input type="checkbox" data-day="${i}" style="width:auto" ${S.on[i]?'checked':''}>${d}</label>`).join('');
+ $('pc').textContent=bn(S.pt.length);$('pts').innerHTML=S.pt.map((t,i)=>`<div class="row"><span style="width:90px">${bn(i+1)}ম পিরিয়ড</span><input data-pt="${i}" value="${esc(t)}"></div>`).join('');
+ $('brk').innerHTML='<option value="0">বিরতি নেই</option>'+S.pt.map((t,i)=>`<option value="${i+1}" ${S.brk==i+1?'selected':''}>${bn(i+1)} নং পিরিয়ডের পর</option>`).join('');
+ const act=DAYS.map((d,i)=>i).filter(i=>S.on[i]);if(!act.includes(S.day))S.day=act[0]??0;
+ $('dsel').innerHTML=act.map(i=>`<option value="${i}" ${i==S.day?'selected':''}>${DAYS[i]}</option>`).join('');
+ $('cells').innerHTML='<b></b><b>বিষয়</b><b>শিক্ষক</b>'+S.pt.map((t,p)=>{const c=cell(S.day,p);return`<span>${bn(p+1)}</span><input data-cs="${p}" value="${esc(c.s)}" placeholder="বিষয়"><input data-ct="${p}" value="${esc(c.t)}" placeholder="শিক্ষক">`}).join('');sheet()}
+function sheet(){const act=DAYS.map((d,i)=>i).filter(i=>S.on[i]),n=S.pt.length,b=+S.brk;
+ let h='<tr><th>বার / পিরিয়ড</th>';S.pt.forEach((t,p)=>{h+=`<th>${bn(p+1)}ম<small>${esc(t)}</small></th>`;if(b==p+1)h+=`<th>${esc(S.bn)}</th>`});h+='</tr>';
+ act.forEach((d,r)=>{h+=`<tr><td class="d">${DAYS[d]}</td>`;S.pt.forEach((t,p)=>{const c=cell(d,p);h+=`<td>${esc(c.s)||'—'}${c.t?`<small>${esc(c.t)}</small>`:''}</td>`;if(b==p+1&&r==0)h+=`<td class="br" rowspan="${act.length}">${esc(S.bn)}</td>`});h+='</tr>'});
+ $('sheet').innerHTML=`<div class="hd">${S.logo?`<img src="${S.logo}" alt="">`:''}<b>${esc(S.sn||'প্রতিষ্ঠানের নাম')}</b><div>${esc(S.sa||'ঠিকানা')}</div><div class="tag">ক্লাস রুটিন — ${esc(S.yr)}</div><div style="margin-top:6px">শ্রেণি: ${esc(S.cls)}${S.sec?' | শাখা: '+esc(S.sec):''}${S.ct?' | শ্রেণি শিক্ষক: '+esc(S.ct):''}</div></div><table>${h}</table><div class="ft"><span class="sg"><i>প্রধান শিক্ষক</i></span></div>`;store()}
+document.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{S[i.dataset.f]=i.value;sheet()});
+$('days').onchange=e=>{S.on[e.target.dataset.day]=e.target.checked?1:0;ed()};
+$('pts').oninput=e=>{S.pt[e.target.dataset.pt]=e.target.value;sheet()};
+$('pp').onclick=()=>{if(S.pt.length<10){S.pt.push('');ed()}};$('pm').onclick=()=>{if(S.pt.length>1){S.pt.pop();if(S.brk>S.pt.length)S.brk=0;ed()}};
+$('brk').onchange=e=>{S.brk=+e.target.value;sheet()};$('dsel').onchange=e=>{S.day=+e.target.value;ed()};
+$('cells').oninput=e=>{const t=e.target;if(t.dataset.cs)cell(S.day,t.dataset.cs).s=t.value;if(t.dataset.ct)cell(S.day,t.dataset.ct).t=t.value;sheet()};
+$('cp').onclick=()=>{DAYS.forEach((d,i)=>{if(i!=S.day)S.pt.forEach((t,p)=>{S.c[i+'-'+p]={...cell(S.day,p)}})});sheet()};
+$('lg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.logo=r.result;sheet()};r.readAsDataURL(f)};
+ed();
+</script>
+<script src="../export-kit.js" data-pages="#sheet" data-name="class-routine"></script>
+</body></html>
