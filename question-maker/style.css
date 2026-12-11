@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --background: 210 20% 98%;
+  --foreground: 220 15% 15%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 220 15% 15%;
+
+  --primary: 220 70% 30%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 210 15% 93%;
+  --secondary-foreground: 220 15% 20%;
+
+  --muted: 210 20% 95%;
+  --muted-foreground: 220 10% 45%;
+
+  --accent: 210 15% 90%;
+  --accent-foreground: 220 15% 20%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 220 13% 87%;
+  --input: 220 13% 87%;
+  --ring: 220 70% 30%;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Hind Siliguri', sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.bengali-serif { font-family: 'Noto Serif Bengali', serif; }
+.bengali-sans  { font-family: 'Hind Siliguri', sans-serif; }
+
+/* ── A4 page (exact size, used for preview AND export capture) ────────────── */
+.a4-paper {
+  width: var(--page-w, 210mm);
+  height: var(--page-h, 297mm);
+  background: white;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.15);
+  padding: var(--page-pad-y, 18mm) var(--page-pad-x, 20mm);
+  font-family: 'Noto Serif Bengali', serif;
+  color: #111;
+  font-size: 13pt;
+  line-height: 1.6;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Hidden measurement container (same font/size, no height constraint) ──── */
+.a4-measure, .a4-paper {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.a4-measure {
+  width: 210mm;
+  padding: 0 20mm;
+  font-family: 'Noto Serif Bengali', serif;
+  color: #111;
+  font-size: 13pt;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* ── A4 page wrapper: centers the scaled paper perfectly on all screens ────── */
+.a4-page-wrapper {
+  --page-scale: 1;
+  --page-h: 297mm;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Tablets: 65% scale */
+@media (min-width: 540px) and (max-width: 900px) {
+  .a4-page-wrapper {
+    height: calc(var(--page-h) * 0.65);
+    overflow: hidden;
+  }
+  .a4-paper {
+    transform-origin: top center;
+    transform: scale(0.65);
+    flex-shrink: 0;
+  }
+}
+/* Mobile: 44% scale */
+@media (max-width: 539px) {
+  .a4-page-wrapper {
+    height: calc(var(--page-h) * 0.44);
+    overflow: hidden;
+  }
+  .a4-paper {
+    transform-origin: top center;
+    transform: scale(0.44);
+    flex-shrink: 0;
+  }
+}
+
+/* ── Print / PDF export ───────────────────────────────────────────────────── */
+@media print {
+  /* ── Page setup: exact A4, zero browser margins ── */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  /* ── Reset root so page = 210mm wide ── */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* ── Hide ALL UI chrome ─────────────────────────────────────────────────── */
+  /* header, sidebar, controls, Replit badge, floating widgets, file inputs   */
+  header,
+  aside,
+  .no-print,
+  .page-separator,
+  input[type="file"],
+  iframe,
+  [id*="replit"],
+  [class*="replit"] {
+    display: none !important;
+  }
+
+  /* ── Outer layout wrapper — flatten to block flow ── */
+  .print-outer {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    flex-direction: column !important;
+  }
+
+  /* ── Main scrollable area — remove all flex/overflow constraints ── */
+  main {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    flex: none !important;
+    background: transparent !important;
+  }
+
+  /* ── Page scroll container — strip padding ── */
+  .print-pages-scroll {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    flex: none !important;
+  }
+
+  /* ── Pages list — strip spacing ── */
+  .print-pages-list {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* ── A4 page wrapper: remove scale-clip container constraints ──────────── */
+  /* The responsive CSS applies transform:scale(0.44/0.65) + height clipping  */
+  /* inside a media query whose width (540–900px) matches the 210mm print    */
+  /* page (~794px). These MUST be reset so the paper fills the printed page. */
+  .a4-page-wrapper {
+    display: block !important;
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* ── A4 paper: reset CSS transform, fill the printed page exactly ── */
+  .a4-paper {
+    display: block !important;
+    transform: none !important;
+    transform-origin: top left !important;
+    flex-shrink: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    /* padding intentionally NOT forced here: each paper carries its own inline
+       margins (Page Setup), so PDF margins/line-wraps match the preview exactly. */
+    box-sizing: border-box !important;
+    /* page breaks are handled per page-unit below (.print-page-unit) */
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* ── MULTI-PAGE PDF FIX (root cause) ────────────────────────────────────────
+     The outermost app shell is `h-screen overflow-hidden flex flex-col`
+     (height:100vh + clipping). On screen that is what makes the editor scroll
+     internally; in print 100vh == ONE sheet, so everything below the first
+     sheet was clipped => only page 1 reached the PDF. Release it for print. */
+  html, body, #root {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .print-app-shell {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* One wrapper per physical page: exactly one sheet, then a hard page break.
+     The screen-only `space-y-6` gap (margin-top between siblings) is removed so
+     page N+1 starts exactly at the top of the next sheet (no drift/blank pages). */
+  .print-pages-list > .print-page-unit {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-pages-list > .print-page-unit:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+
+
+.tm-math-compact-menu{display:grid!important;grid-template-columns:repeat(4,minmax(42px,1fr));gap:4px;width:min(286px,calc(100vw - 12px));padding:7px!important;max-height:42vh!important;overflow:auto!important}.tm-math-compact-menu .tm-menu-title{grid-column:1/-1}.tm-math-compact-menu button{text-align:center!important;height:36px!important;padding:0 3px!important;font-size:14px!important;white-space:nowrap}.tm-math-symbol-compact{position:fixed;z-index:10025;display:grid;grid-template-columns:repeat(6,36px);gap:4px;padding:7px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.22);left:8px;bottom:64px}.tm-math-symbol-compact button{height:32px;border:1px solid #e2e8f0;border-radius:6px;background:#fff;color:#0f766e;font-family:'Cambria Math','Times New Roman',serif;font-size:16px}.tm-math-symbol-compact button:hover{background:#ecfdf5}@media(max-width:640px){.tm-math-compact-menu{grid-template-columns:repeat(4,minmax(38px,1fr));width:min(270px,calc(100vw - 12px))}.tm-math-symbol-compact{grid-template-columns:repeat(6,32px);left:6px;max-width:calc(100vw - 12px)}}
+.math-workshop-quick { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.math-workshop-quick button { font-family: 'Noto Serif Bengali', serif; }
+@media (max-width: 640px) {
+  .math-workshop-quick { flex-wrap: nowrap !important; }
+  .math-workshop-quick button { min-width: 44px; min-height: 42px; }
+}
+
+/* Header Template Library */
+.header-template-panel{opacity:1!important;color:#111!important}
+.header-template-panel input,.header-template-panel select,.header-template-panel button{opacity:1!important}
+@media(max-width:640px){.header-template-panel .grid{grid-template-columns:1fr!important}}
+
+.top-toolbar-scroll { scrollbar-width: thin; -webkit-overflow-scrolling: touch; padding-bottom:1px; }
+.top-toolbar-scroll::-webkit-scrollbar{height:5px}
+.top-toolbar-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+.top-toolbar-scroll>*{flex-shrink:0}
+.top-toolbar-label{display:inline;white-space:nowrap;line-height:1}
+@media(max-width:767px){.top-toolbar-scroll{gap:.35rem}.top-toolbar-scroll button{min-height:38px;touch-action:manipulation}}
+
+/* Text Formatting System — additive styles only */
+.tm-editable-text{font-family:var(--tm-question-font,'Noto Serif Bengali',serif)!important;font-size:var(--tm-question-size,14px)!important;font-weight:var(--tm-question-weight,400);font-style:var(--tm-question-style,normal);text-decoration:var(--tm-question-decoration,none);text-align:var(--tm-question-align,left);line-height:var(--tm-question-line,1.5);}
+[data-placeholder]:empty:before{content:attr(data-placeholder);color:#9ca3af;pointer-events:none;}
+.tm-question-number{font-family:var(--tm-number-font,'Noto Serif Bengali',serif)!important;font-size:var(--tm-number-size,14px)!important;font-weight:var(--tm-number-weight,700)!important;font-style:var(--tm-number-style,normal)!important;text-decoration:var(--tm-number-decoration,none)!important;text-align:var(--tm-number-align,left)!important;line-height:var(--tm-number-line,1.5)!important;}
+.tm-sub-number-label{font-family:var(--tm-subnum-font,'Noto Serif Bengali',serif)!important;font-size:var(--tm-subnum-size,17px)!important;font-weight:400!important;text-decoration:var(--tm-subnum-decoration,none)!important;text-align:left!important;text-indent:0!important;font-kerning:none!important;font-variant-ligatures:none!important;box-sizing:border-box!important;}
+.tm-subnum-bold-on .tm-sub-number-label{font-weight:700!important;}
+/* Central preview typography resolver: non-editable category text uses the same
+   Question Text style as EditableText, so new/current categories do not silently
+   fall back to Noto Serif Bengali. */
+.tm-question-preview-text{font-family:var(--tm-question-font,'Noto Serif Bengali',serif)!important;font-size:var(--tm-question-size,16px)!important;font-weight:var(--tm-question-weight,400)!important;font-style:var(--tm-question-style,normal)!important;text-decoration:var(--tm-question-decoration,none)!important;text-align:var(--tm-question-align,left)!important;line-height:var(--tm-question-line,1.5)!important;}
+ .mcq-circle-badge{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:0 0 auto;box-sizing:border-box;width:4.8mm;height:4.8mm;min-width:4.8mm;border:0.35mm solid #222;border-radius:50%;font-size:10pt;line-height:1;white-space:nowrap;color:#111;vertical-align:middle;}
+ .mcq-circle-badge-label{display:block;line-height:1;transform:translateY(0.04em);}
+ .mcq-header{position:relative;display:flex;align-items:baseline;gap:3mm;width:100%;box-sizing:border-box;}
+ .mcq-header-main{display:flex;align-items:baseline;gap:3mm;min-width:0;flex:1;width:100%;}
+ .mcq-star-answer-rail{position:absolute;right:0;top:calc(50% + 5mm);transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:1.5mm;z-index:3;}
+ .mcq-star-badge{display:flex;align-items:center;justify-content:flex-end;gap:0.8mm;white-space:nowrap;line-height:1;min-height:4.2mm;}
+ .mcq-star-box{display:inline-flex;align-items:center;justify-content:center;width:4.2mm;height:4.2mm;box-sizing:border-box;background:#16835b;color:#fff;font-size:7.5pt;font-weight:700;line-height:1;}
+ .mcq-correct-indicator{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:4.8mm;height:4.8mm;min-width:4.8mm;border-radius:50%;background:#111;color:#fff;font-size:8pt;font-weight:700;line-height:1;white-space:nowrap;}
+ .mcq-correct-indicator-label{display:block;line-height:1;transform:translateY(0.04em);}
+.tm-header{font-family:var(--tm-header-font,'Noto Serif Bengali',serif);}
+.tm-header-main{font-family:var(--tm-header-font,'Noto Serif Bengali',serif)!important;font-size:var(--tm-header-size,18px)!important;font-weight:var(--tm-header-weight,700)!important;font-style:var(--tm-header-style,normal)!important;text-decoration:var(--tm-header-decoration,none)!important;text-align:var(--tm-header-align,center)!important;line-height:var(--tm-header-line,1.3)!important;}
+.tm-header-subtitle{font-family:var(--tm-header-sub-font,'Noto Serif Bengali',serif)!important;font-size:var(--tm-header-sub-size,14px)!important;font-weight:var(--tm-header-sub-weight,400)!important;font-style:var(--tm-header-sub-style,normal)!important;text-decoration:var(--tm-header-sub-decoration,none)!important;text-align:var(--tm-header-sub-align,center)!important;line-height:var(--tm-header-sub-line,1.4)!important;}
+.tm-header-meta-bold{font-weight:var(--tm-header-sub-weight,400)!important;}
+.tm-header *{font-family:inherit;}
+.tm-answer-text{font-family:var(--tm-answer-font,'Noto Serif Bengali',serif);font-size:var(--tm-answer-size,14px);font-weight:var(--tm-answer-weight,400);font-style:var(--tm-answer-style,normal);text-decoration:var(--tm-answer-decoration,none);text-align:var(--tm-answer-align,left);line-height:var(--tm-answer-line,1.5);}
+.tm-format-toolbar{position:relative;}
+
+.tm-format-popup{position:fixed;z-index:10001;width:min(250px,calc(100vw - 14px));max-height:min(52vh,360px);overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.18);}
+.tm-format-popup *{box-sizing:border-box;}
+.tm-format-section{border-bottom:1px solid #f1f5f9;}
+.tm-format-section:last-child{border-bottom:0;}
+.tm-format-section>button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:7px 9px;background:#fff;border:0;font-size:12px;font-weight:700;color:#374151;text-align:left;cursor:pointer;}
+.tm-format-section>button:hover{background:#f8fafc;}
+.tm-format-body{padding:0 9px 9px;}
+.tm-format-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.tm-format-grid label{display:block;font-size:10px;color:#6b7280;margin-bottom:4px;}
+.tm-format-grid select,.tm-format-grid input{width:100%;min-height:30px;border:1px solid #dbe2ea;border-radius:7px;background:#fff;padding:5px 7px;font-size:12px;color:#111827;outline:none;}
+.tm-format-actions{display:flex;gap:6px;flex-wrap:wrap;}
+.tm-format-mini{min-height:34px;padding:5px 9px;border:1px solid #dbe2ea;border-radius:7px;background:#fff;font-size:12px;font-weight:700;color:#374151;cursor:pointer;}
+.tm-format-mini.active{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;}
+.tm-format-save{width:100%;margin-top:10px;min-height:36px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;cursor:pointer;}
+.tm-format-note{font-size:10px;line-height:1.5;color:#9ca3af;margin-top:7px;}
+.tm-format-toolbar select{height:34px;min-width:78px;max-width:150px;padding:4px 7px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;color:#374151;font-size:12px;outline:none;flex-shrink:0;}
+.tm-format-toolbar .tm-direct-btn{height:34px;min-width:34px;padding:0 8px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;color:#374151;font-size:13px;font-weight:700;flex-shrink:0;}
+.tm-format-toolbar .tm-direct-btn:hover{background:#f8fafc;}
+.tm-format-toolbar .tm-direct-btn.active{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;}
+.tm-direct-btn.tm-bold-btn.tm-selection-active{background:#eff6ff;border-color:#60a5fa;color:#1d4ed8;font-weight:900;box-shadow:inset 0 -2px 0 #2563eb;}
+.tm-direct-btn.tm-bold-btn.tm-selection-inactive{font-weight:500;color:#374151;}
+.tm-direct-btn,.tm-direct-control{transition:background-color .08s,border-color .08s,color .08s,font-weight .08s;}
+.top-toolbar-scroll{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;}
+.tm-top-history-btn{width:30px;height:30px;border:1px solid #e5e7eb;border-radius:8px;background:#fff;color:#1e40af;display:flex;align-items:center;justify-content:center;flex:0 0 auto;transition:background-color .15s,color .15s,border-color .15s;}.tm-top-history-btn svg,.tm-top-history-btn>span{display:block;width:18px;height:18px;visibility:visible;opacity:1;color:#1e40af;font-weight:900;-webkit-text-stroke:.7px currentColor;}.tm-top-history-btn>span{font-size:19px;line-height:1;text-shadow:0 0 .25px currentColor;}.tm-top-history-btn svg{stroke:#1e40af;stroke-width:3.2;overflow:visible;}.tm-top-history-btn:disabled{opacity:.75;cursor:not-allowed;}.tm-top-history-btn:hover:not(:disabled){background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;}
+@media(max-width:767px){
+ .tm-format-toolbar select{min-width:72px;max-width:120px;}
+ .tm-format-toolbar .tm-direct-btn{min-width:38px;height:38px;}
+ .tm-format-popup{width:min(250px,calc(100vw - 14px));max-height:52vh;}
+}
+.tm-math-text-token{white-space:pre-wrap;word-break:normal;overflow-wrap:normal;direction:ltr;unicode-bidi:plaintext;}.tm-question-editor{font-family:var(--tm-question-font,"Noto Serif Bengali",serif)!important;font-size:var(--tm-question-size,14px)!important;font-weight:var(--tm-question-weight,400)!important;font-style:var(--tm-question-style,normal)!important;text-decoration:var(--tm-question-decoration,none)!important;line-height:var(--tm-question-line,1.5);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;}.tm-question-font-only{font-family:var(--tm-question-font,"Noto Serif Bengali",serif)!important;font-weight:var(--tm-question-weight,400)!important;font-style:var(--tm-question-style,normal)!important;text-decoration:var(--tm-question-decoration,none)!important;}.tm-floating-text-toolbar{position:fixed;z-index:10020;display:flex;align-items:center;gap:2px;padding:5px 6px;border-radius:12px;background:#17213b;color:#fff;box-shadow:0 10px 28px rgba(15,23,42,.28);max-width:calc(100vw - 12px);overflow-x:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;left:6px;bottom:auto;top:8px;}.tm-floating-text-toolbar button,.tm-floating-text-toolbar select{height:34px;min-width:34px;border:0;border-radius:7px;background:transparent;color:#fff;font-size:15px;font-weight:700;flex:0 0 auto;padding:0 7px;outline:none;}.tm-floating-text-toolbar button.tm-active{background:#2563eb;color:#fff;font-weight:900;}.tm-floating-text-toolbar button.tm-blue{color:#8ab4ff;font-weight:900;}.tm-floating-text-toolbar button.tm-blue:hover{background:#1f2d4f;}.tm-floating-text-toolbar select{background:#17213b;color:#fff;min-width:42px;max-width:46px;appearance:auto;text-align:center;}.tm-floating-text-toolbar .tm-fmt-divider{width:1px;height:22px;background:rgba(255,255,255,.16);flex:0 0 auto;}.tm-floating-menu{position:fixed;bottom:auto;left:0;width:min(240px,calc(100vw - 16px));max-height:46vh;overflow:auto;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 14px 36px rgba(15,23,42,.22);padding:6px;z-index:10021}.tm-floating-menu button{display:block;width:100%;height:34px;text-align:left;background:#fff;color:#374151;border:0;border-radius:7px;padding:0 9px;font-size:12px;font-weight:600}.tm-floating-menu button:hover,.tm-floating-menu button:focus{background:#eff6ff;color:#1d4ed8}.tm-floating-menu .tm-menu-title{font-size:10px;color:#9ca3af;padding:5px 8px}.tm-floating-size-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.tm-floating-size-menu button{text-align:center;padding:0}.tm-floating-font-menu{display:flex;flex-direction:column;gap:2px}@media(max-width:767px){.tm-floating-text-toolbar{width:max-content;max-width:calc(100vw - 12px);}.tm-floating-text-toolbar button,.tm-floating-text-toolbar select{height:36px;min-width:36px;font-size:15px;}.tm-floating-text-toolbar select{min-width:40px;max-width:44px;}}
+@media print{.tm-format-popup,.tm-direct-control{display:none!important;}.tm-editable-text{outline:none!important;background:transparent!important;}[data-placeholder]:empty:before{content:none!important;}}
+/* User custom-font manager */
+.tm-custom-font-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;color:#6b7280;font-size:10px;font-weight:700;border-top:1px solid #eef2f7;margin-top:4px;}
+.tm-custom-font-add{width:100%!important;height:34px!important;background:#eff6ff!important;color:#1d4ed8!important;border:1px dashed #93c5fd!important;font-weight:800!important;text-align:center!important;}
+.tm-custom-font-row{display:flex!important;align-items:center!important;gap:4px!important;padding-right:3px!important;}
+.tm-custom-font-row .tm-custom-font-name{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tm-custom-font-delete{width:28px!important;min-width:28px!important;height:28px!important;padding:0!important;color:#9ca3af!important;font-size:14px!important;}
+.tm-custom-font-delete:hover{background:#fef2f2!important;color:#dc2626!important;}
