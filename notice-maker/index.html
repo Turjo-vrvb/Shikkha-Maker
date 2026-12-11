@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>নোটিশ মেকার</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Tiro+Bangla&family=Anek+Bangla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../maker-base.css">
+<style>.sheet{width:210mm;min-height:297mm;padding:18mm 20mm;font-size:1.05rem;line-height:1.8}
+.mt{display:flex;justify-content:space-between;margin-top:12px}.ti{text-align:center;margin:22px 0 6px}.ti span{font:700 1.4rem var(--sf,'Noto Serif Bengali'),serif;border-bottom:2px solid #1b3a4b;padding:0 18px}
+.sb{text-align:center;font-weight:600;margin-bottom:14px}.bd{text-align:justify;white-space:pre-wrap}.ft{display:flex;justify-content:flex-end;margin-top:60px}.sg b{font-weight:600}.sg span{font-size:.92rem}
+.cc{margin-top:40px;font-size:.92rem}@page{size:A4;margin:0}</style></head><body>
+<a href="../index.html" class="hm-btn" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;background:#1b3a4b;color:#fff;padding:9px 14px;border-radius:24px;font:600 15px 'Hind Siliguri',sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)">🏠 হোম</a>
+<div class="wrap"><div class="ed">
+<h1>নোটিশ মেকার</h1>
+<div class="box"><h2>১. প্রতিষ্ঠান</h2><label>প্রতিষ্ঠানের নাম</label><input data-f="sn"><label>ঠিকানা</label><input data-f="sa">
+<label>লোগো</label><input type="file" id="lg" accept="image/*">
+<label>ফন্ট</label><select data-f="font"><option value="Hind Siliguri">হিন্দ শিলিগুড়ি</option><option value="Noto Serif Bengali">নোটো সেরিফ বাংলা</option><option value="Tiro Bangla">তিরো বাংলা</option><option value="Anek Bangla">অনেক বাংলা</option></select></div>
+<div class="box"><h2>২. নোটিশ</h2>
+<div class="row"><div><label>স্মারক নং</label><input data-f="ref"></div><div><label>তারিখ</label><input type="date" data-f="dt"></div></div>
+<label>শিরোনাম</label><input data-f="ti"><label>বিষয়</label><input data-f="sub">
+<label>নোটিশের লেখা</label><textarea data-f="body" rows="8"></textarea>
+<label>অনুলিপি (প্রতি লাইনে একটি, না লাগলে ফাঁকা রাখুন)</label><textarea data-f="cc" rows="3"></textarea></div>
+<div class="box"><h2>৩. স্বাক্ষর</h2><label>নাম</label><input data-f="sgn"><label>পদবি</label><input data-f="sgd">
+<label>স্বাক্ষরের ছবি</label><input type="file" id="si" accept="image/*"></div>
+</div><div class="pv"><div class="sheet" id="sheet"></div></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const def=()=>({sn:'',sa:'',logo:'',font:'Hind Siliguri',ref:'',dt:new Date().toLocaleDateString('en-CA'),ti:'বিজ্ঞপ্তি',sub:'',body:'এতদ্বারা সংশ্লিষ্ট সকলের অবগতির জন্য জানানো যাচ্ছে যে, ',cc:'',sgn:'',sgd:'প্রধান শিক্ষক',sig:''});
+let S=def();try{Object.assign(S,JSON.parse(localStorage.getItem('ntm')||'{}'))}catch(e){}
+function sheet(){const d=S.dt?new Date(S.dt+'T00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):'',cc=S.cc.split('\n').map(x=>x.trim()).filter(Boolean);
+ $('sheet').style.cssText=`--sf:'${S.font}';font-family:'${S.font}',sans-serif`;
+ $('sheet').innerHTML=`<div class="hd">${S.logo?`<img src="${S.logo}" alt="">`:''}<b>${esc(S.sn||'প্রতিষ্ঠানের নাম')}</b><div>${esc(S.sa||'ঠিকানা')}</div></div>
+ <div class="mt"><span>${S.ref?'স্মারক নং: '+esc(S.ref):''}</span><span>${d?'তারিখ: '+d:''}</span></div>
+ <div class="ti"><span>${esc(S.ti)}</span></div>${S.sub?`<div class="sb">বিষয়: ${esc(S.sub)}</div>`:''}<div class="bd">${esc(S.body)}</div>
+ <div class="ft"><div class="sg">${S.sig?`<img src="${S.sig}" alt="">`:''}<i><b>${esc(S.sgn||'নাম')}</b><br><span>${esc(S.sgd)}</span><br><span>${esc(S.sn)}</span></i></div></div>
+ ${cc.length?`<div class="cc"><b>অনুলিপি:</b><ol style="margin:4px 0;padding-left:22px">${cc.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}`;
+ try{localStorage.setItem('ntm',JSON.stringify(S))}catch(e){}}
+document.querySelectorAll('[data-f]').forEach(i=>{i.value=S[i.dataset.f];i.oninput=i.onchange=()=>{S[i.dataset.f]=i.value;sheet()}});
+const img=(id,k)=>$(id).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S[k]=r.result;sheet()};r.readAsDataURL(f)};img('lg','logo');img('si','sig');
+sheet();
+</script>
+<script src="../export-kit.js" data-pages="#sheet" data-name="notice"></script>
+</body></html>
