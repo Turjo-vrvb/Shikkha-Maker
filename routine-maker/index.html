@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>পরীক্ষার রুটিন মেকার</title>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@400;600;800&family=Noto+Sans+Bengali:wght@400;700&family=Baloo+Da+2:wght@400;600&family=Galada&family=Atma:wght@400;600&family=Mina:wght@400;700&family=Tiro+Bangla&family=Anek+Bangla:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a href="../index.html" class="hm-btn" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;background:#1b3a4b;color:#fff;padding:9px 14px;border-radius:24px;font:600 15px 'Hind Siliguri',sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)">🏠 হোম</a>
+<div class="wrap">
+<div class="ed">
+<h1>পরীক্ষার রুটিন মেকার</h1>
+<div class="box"><h2>১. শ্রেণি</h2><label>যে শ্রেণির বিষয় সাজাবেন</label><select id="cls"></select><div id="gw" hidden><label>বিভাগ</label><select id="grp"><option>বিজ্ঞান</option><option>মানবিক</option><option>ব্যবসায় শিক্ষা</option></select></div>
+<label>একসাথে কয়েকটি শ্রেণির রুটিন চাইলে টিক দিন</label><div class="chips" id="sel"></div></div>
+<div class="box"><h2>২. প্রতিষ্ঠানের তথ্য</h2>
+<label>প্রতিষ্ঠানের নাম</label><input id="sn" placeholder="যেমন: আদর্শ উচ্চ বিদ্যালয়">
+<label>ঠিকানা</label><input id="sa" placeholder="গ্রাম/সড়ক, উপজেলা, জেলা">
+<label>পরীক্ষার নাম</label><input id="en">
+<label>সকালের শিফটের সময়</label><input id="t1">
+<label>বিকালের শিফটের সময়</label><input id="t2">
+<label>লোগো</label><input type="file" id="lg" accept="image/*">
+<label>ফন্ট</label><select id="fnt"></select></div>
+<div class="box"><h2>৩. বিষয় ও তারিখ</h2>
+<div class="row"><input type="date" id="st"><button class="lt" id="auto">ছুটি বাদে তারিখ বসান</button></div>
+<label>☰ চিহ্ন টেনে বিষয় আগে-পরে করুন, তারিখ নিজের জায়গায় থাকবে।</label>
+<div id="subs"></div>
+<div class="row"><input id="ns" placeholder="নতুন বিষয় যোগ করুন"><button class="lt" id="adds">যোগ</button></div></div>
+<div class="box"><h2>৪. ছুটি</h2>
+<div class="row"><button class="lt" id="gov">সরকারি ছুটি বসান</button><input type="checkbox" id="sat"><span>শনিবারও ছুটি</span></div>
+<div id="hols"></div>
+<div class="row"><input type="date" id="hd"><input id="hr" placeholder="ছুটির কারণ"><button class="lt" id="addh">যোগ</button></div></div>
+<div class="box"><h2>৫. নির্দেশাবলী</h2><label>প্রতি লাইনে একটি নিয়ম লিখুন</label><textarea id="rl" rows="4"></textarea></div>
+<div class="box"><h2>৬. স্বাক্ষর</h2>
+<div class="row"><input type="checkbox" id="soc"><span>শ্রেণি শিক্ষক</span><input type="file" id="sic" accept="image/*" style="width:140px"></div>
+<div class="row"><input type="checkbox" id="soh"><span>প্রধান শিক্ষক</span><input type="file" id="sih" accept="image/*" style="width:140px"></div>
+<label>টিক দিলে চালু, টিক তুললে বন্ধ। স্বাক্ষরের ছবি না দিলে শুধু লাইন থাকবে।</label></div>
+<div class="box"><h2>৭. সংরক্ষণ</h2>
+<div class="row"><input id="svn" placeholder="নাম, যেমন: বার্ষিক ২০২৬"><button id="svb">সেভ</button></div>
+<div class="row"><select id="svl"></select><button class="lt" id="svo">খুলুন</button><button class="lt" id="svd">মুছুন</button></div>
+<label>সেভ করা রুটিন এই ব্রাউজারেই থাকবে।</label></div>
+<div class="box"><h2>৮. ডাউনলোড</h2><div class="dl"><button data-f="pdf">PDF</button><button data-f="jpg">JPG</button><button data-f="jpeg">JPEG</button><button class="lt" id="lp">টিপে ধরে সেভের ছবি</button></div><div id="msg"></div><div id="out"></div></div>
+<div class="box dev"><h2>ডেভেলপার পরিচিতি</h2>
+<div class="dvh"><img src="developer.jpg" alt="ডেভেলপার তূর্যের ছবি"><div><b>Sheikh Mohammad Moftashir Monowar (Turjo)</b><span>(Developer Turjo)</span></div></div>
+<p>আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহু! আমি শেখ মোহাম্মদ মোফতাশির মনোয়ার (তূর্য)। মাত্র ১৪ বছর বয়সে ওয়েব ডিজাইন, ডেভেলপমেন্ট ও গ্রাফিক ডিজাইনে শক্ত ভিত্তি গড়ে তুলেছি।</p>
+<p>আমি বাংলা, ইংরেজি ও হিন্দি বলতে পারি এবং নতুন প্রযুক্তি জানতে ভালোবাসি। আমার রক্তের গ্রুপ AB+, আর নিজের কাজের মাধ্যমে দেশকে তুলে ধরতে পেরে আমি গর্বিত।</p>
+<div class="dvl"><a href="https://developer-turjo-bd.vercel.app/" target="_blank" rel="noopener">🌐 ওয়েবসাইট</a><a href="tel:+8801755223510">📞 +8801755223510</a></div></div>
+</div>
+<div class="pv"><div class="sheet" id="sheet"></div></div>
+</div>
+<script src="../export-kit.js" data-pages="#sheet" data-name="exam-routine"></script>
+<script src="app.js"></script></body></html>
